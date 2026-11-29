@@ -347,6 +347,8 @@ a.card-link:hover { text-decoration: none; }
   display: block; width: 72px; height: 72px;
 }
 .cred:has(.oai-badge-row) { grid-column: 1 / -1; }
+/* Claude Academy: its own small group on the line under the OpenAI badges. */
+.oai-badge-row + .claude-badge-row { margin-top: 12px; }
 /* Eleven 72px badges need 912px on one line (twelve would need 996px).
    About at ~924px still holds 72px. Home is ~716px, so shrink to 56px
    with an 8px gap (696px) to stay on one line. A twelfth at 52px would
