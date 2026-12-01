@@ -364,7 +364,7 @@ a.card-link:hover { text-decoration: none; }
   .oai-badge-row img { width: 56px; height: 56px; }
 }
 @container (max-width: 695px) {
-  .oai-badge-row a:nth-child(5) {
+  .oai-badge-row:not(.claude-badge-row) a:nth-child(5) {
     margin-right: calc(100% - 5 * 56px - 4 * 8px);
   }
 }
@@ -374,12 +374,17 @@ a.card-link:hover { text-decoration: none; }
 @container (max-width: 347px) {
   .oai-badge-row img { width: 48px; height: 48px; }
   .oai-badge-row { gap: 8px; }
-  .oai-badge-row a:nth-child(5) {
+  .oai-badge-row:not(.claude-badge-row) a:nth-child(5) {
     margin-right: calc(100% - 5 * 48px - 4 * 8px);
   }
 }
+/* Six Claude badges at 48px + 8px gap need 328px; narrower (the About
+   card on phones), wrap them 3+3. */
 @container (max-width: 327px) {
-  .oai-badge-row a:nth-child(8) {
+  .claude-badge-row a:nth-child(3) {
+    margin-right: calc(100% - 3 * 48px - 2 * 8px);
+  }
+  .oai-badge-row:not(.claude-badge-row) a:nth-child(8) {
     margin-right: calc(100% - 3 * 48px - 2 * 8px);
   }
 }
