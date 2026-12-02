@@ -378,12 +378,22 @@ a.card-link:hover { text-decoration: none; }
     margin-right: calc(100% - 5 * 48px - 4 * 8px);
   }
 }
-/* Six Claude badges at 48px + 8px gap need 328px; narrower (the About
-   card on phones), wrap them 3+3. */
-@container (max-width: 327px) {
-  .claude-badge-row a:nth-child(3) {
+/* Nine Claude badges at 56px + 8px gap need 568px; at 48px + 8px they
+   need 496px. When they no longer fit on one line, wrap 3+3+3. The
+   OpenAI break-after-5th rule stays off the Claude row. */
+@container (max-width: 567px) {
+  .claude-badge-row a:nth-child(3),
+  .claude-badge-row a:nth-child(6) {
+    margin-right: calc(100% - 3 * 56px - 2 * 8px);
+  }
+}
+@container (max-width: 347px) {
+  .claude-badge-row a:nth-child(3),
+  .claude-badge-row a:nth-child(6) {
     margin-right: calc(100% - 3 * 48px - 2 * 8px);
   }
+}
+@container (max-width: 327px) {
   .oai-badge-row:not(.claude-badge-row) a:nth-child(8) {
     margin-right: calc(100% - 3 * 48px - 2 * 8px);
   }
