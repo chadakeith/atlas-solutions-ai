@@ -378,20 +378,24 @@ a.card-link:hover { text-decoration: none; }
     margin-right: calc(100% - 5 * 48px - 4 * 8px);
   }
 }
-/* Nine Claude badges at 56px + 8px gap need 568px; at 48px + 8px they
-   need 496px. When they no longer fit on one line, wrap 3+3+3. The
-   OpenAI break-after-5th rule stays off the Claude row. */
-@container (max-width: 567px) {
-  .claude-badge-row a:nth-child(3),
-  .claude-badge-row a:nth-child(6) {
-    margin-right: calc(100% - 3 * 56px - 2 * 8px);
-  }
+/* Claude row: twelve on one line would need 760px at 56px (Home is
+   716px) and 996px at 72px (About is 924px), so it is a grid of six
+   (6+6). When six no longer fit, it drops to four (4+4+4): six at
+   56px need 376px, six at 48px need 328px. The OpenAI break rules
+   above stay off this row. */
+.oai-badge-row.claude-badge-row {
+  display: grid;
+  grid-template-columns: repeat(6, max-content);
+  justify-content: start;
+}
+@container (max-width: 375px) {
+  .oai-badge-row.claude-badge-row { grid-template-columns: repeat(4, max-content); }
 }
 @container (max-width: 347px) {
-  .claude-badge-row a:nth-child(3),
-  .claude-badge-row a:nth-child(6) {
-    margin-right: calc(100% - 3 * 48px - 2 * 8px);
-  }
+  .oai-badge-row.claude-badge-row { grid-template-columns: repeat(6, max-content); }
+}
+@container (max-width: 327px) {
+  .oai-badge-row.claude-badge-row { grid-template-columns: repeat(4, max-content); }
 }
 @container (max-width: 327px) {
   .oai-badge-row:not(.claude-badge-row) a:nth-child(8) {
