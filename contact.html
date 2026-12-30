@@ -100,11 +100,11 @@
 
       <div id="thanks" role="status">✅ Thanks — your message is on its way. We&rsquo;ll be in touch shortly.</div>
 
-      <form id="contact-form" class="contact reveal" action="https://formsubmit.co/consulting@atlascarolina.com" method="POST">
-        <input type="hidden" name="_subject" value="New Atlas AI inquiry from atlassolutions.tech">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://atlassolutions.tech/contact.html?sent=1#form">
+      <form id="contact-form" class="contact reveal" action="https://www.atlascarolina.com/api/form" method="POST">
+        <input type="hidden" name="form_type" value="ai-inquiry">
+        <input type="hidden" name="_next" value="https://atlassolutions.tech/contact.html?sent=1">
         <input type="hidden" id="f-interest" name="interest" value="">
+        <input type="text" name="company_website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
         <div>
           <label for="f-name">Name *</label>
           <input id="f-name" name="name" type="text" required autocomplete="name">

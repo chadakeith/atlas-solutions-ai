@@ -87,10 +87,10 @@
         <a class="btn btn-primary" href="https://scheduler.zoom.us/chad-keith-atlas/30-minute-meeting" data-track="footer_cta" target="_blank" rel="noopener">Book a free readiness call</a>
         <a class="btn btn-ghost" href="mailto:consulting@atlascarolina.com?subject=AI%20Consulting%20Inquiry">Email consulting@atlascarolina.com</a>
       </div>
-      <form id="subscribe-form" class="subscribe-row reveal" action="https://formsubmit.co/consulting@atlascarolina.com" method="POST">
-        <input type="hidden" name="_subject" value="Atlas AI blog subscriber">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://atlassolutions.tech/blog/?subscribed=1">
+      <form id="subscribe-form" class="subscribe-row reveal" action="https://www.atlascarolina.com/api/form" method="POST">
+        <input type="hidden" name="form_type" value="newsletter">
+        <input type="hidden" name="_next" value="{{ site.url }}{{ page.url }}?subscribed=1">
+        <input type="text" name="company_website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
         <label class="visually-hidden" for="blog-email">Email for new posts</label>
         <input id="blog-email" name="email" type="email" required placeholder="Get new posts by email" autocomplete="email">
         <button type="submit" data-track="blog_subscribe">Subscribe</button>
